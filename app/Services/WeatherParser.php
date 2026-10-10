@@ -18,6 +18,10 @@ class WeatherParser
 
     $xpath = new \DOMXPath($dom);
 
-    $title = $xpath->query('//title');
+    $temperatures = $xpath->query('//meta[@name="description"]');
+
+    $temperature = $temperatures[0]->getAttribute('content');
+
+    return $temperature;
  }
 }

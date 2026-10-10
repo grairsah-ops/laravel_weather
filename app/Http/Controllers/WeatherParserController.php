@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\City;
 use App\Services\WeatherParser;
 
 class WeatherParserController extends Controller
@@ -17,9 +18,22 @@ class WeatherParserController extends Controller
 
     public function run()
     {
-        $html = $this->weatherParser->getHtml(city->weather_url);
+        $cityId = request()->input('city_id');
 
-        return $html;
+        $city = City::findOrFail($cityId);
+
+        $url = $city->weather_url;
+        $html = $this->weatherParser->getHtml($url);
+
+        $description = $this->weatherParser->parseHtml($html);
+
+        return view('parser_result', [
+            'city' => $city,
+            'description' => $description
+        ]);
+
     }
-    
+
 }
+    
+
