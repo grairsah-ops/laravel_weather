@@ -10,18 +10,23 @@
     <form action="{{ route('admin.auth.login') }}" method="POST">
         @csrf
 
-        <label for="login">Логин:</label>
+        <label for="login">Login:</label>
         <input type="text" id="login" name="login" required>
 
         <br><br>
 
-        <label for="boxPass">Пароль:</label>
+        <label for="pass">Password:</label>
         <input type="password" id="pass" name="password" required>
 
         <label>
             <input type="checkbox" id="checkPass">
             Show Password
         </label>
+
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
 
         <br><br>
 
