@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\City;
 use App\Services\WeatherParser;
 
@@ -25,12 +24,12 @@ class WeatherParserController extends Controller
         $url = $city->weather_url;
         $html = $this->weatherParser->getHtml($url);
 
-        $description = $this->weatherParser->parseHtml($html);
         $condition = $this->weatherParser->parseCondition($html);
+        $data = $this->weatherParser->parseHtml($html);
 
         return view('parser_result', [
             'city' => $city,
-            'description' => $description,
+            'data' => $data,
             'condition' => $condition
         ]);
 

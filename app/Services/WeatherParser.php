@@ -18,11 +18,37 @@ class WeatherParser
 
         $xpath = new \DOMXPath($dom);
 
-        $temperatures = $xpath->query('//meta[@name="description"]');
+        $temperatureElement = $xpath->query(
+            '//div[contains(@class, "current-conditions-panel")]//p[@class="temperature"]'
+        );
 
-        $temperature = $temperatures[0]->getAttribute('content');
+        $humidityElement = $xpath->query(
+            '//table[@class="details-table"]//tr[td[contains(., "Humidity:")]]/td[2]'
+        );
 
-        return $temperature;
+        $windElement = $xpath->query(
+            '//table[@class="details-table"]//tr[td[contains(., "Wind:")]]/td[2]'
+        );
+
+        $precipitationElement = $xpath->query(
+            '//table[@class="details-table"]//tr[td[contains(., "Precipitation:")]]/td[2]'
+        );
+
+        if (
+            $temperatureElement->length === 0 ||
+            $humidityElement->length === 0 ||
+            $precipitationElement->length === 0 ||
+            $windElement->length === 0
+        ) {
+            return null;
+        }
+
+        return [
+            'temperature' => trim($temperatureElement->item(0)->textContent),
+            'humidity' => trim($humidityElement->item(0)->textContent),
+            'precipitation' => trim($precipitationElement->item(0)->textContent),
+            'wind_speed' => trim($windElement->item(0)->textContent)
+        ];
     }
 
     public function parseCondition($html)
@@ -42,6 +68,6 @@ class WeatherParser
 
         $alt = $condition->item(0)->getAttribute('alt');
 
-        return preg_replace('/ weather in .+$/' , '', $alt);
+        return preg_replace('/ weather in .+$/', '', $alt);
     }
 }
