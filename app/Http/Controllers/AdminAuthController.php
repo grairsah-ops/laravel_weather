@@ -26,7 +26,25 @@ class AdminAuthController extends Controller
         $email = $request->input('email');
         $password = $request->input('password');
         
-        $this->adminAuthService->check($login, $email, $password);
+        $answer = $this->adminAuthService->check($login, $email, $password);
 
+        if ($answer) {
+            $request->session()->regenerate();
+
+            $request->session()->put('admin', true);
+
+            return redirect('/admin');
+        }
+
+        return response('Unauthorized', 401);
+
+    }
+
+    public function logout(Request $request)
+    {
+        $this->adminAuthService->logout($request);
+        
+
+            return redirect('/');
     }
 }

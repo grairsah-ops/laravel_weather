@@ -18,5 +18,12 @@
             <button type="submit">Run Parser — {{ $city->name }}</button>
         </form>
     @endforeach
+
+        <br><br>
+        
+    <form action="{{ url('admin/logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+</form>
 </body>
 </html>

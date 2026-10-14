@@ -11,8 +11,15 @@
     <h2>{{ $city->name }}</h2>
     <p>ID: {{ $city->id }}</p>
     <p>Description: {{ $description }}</p>
+    <p>Condition: {{ $condition }}</p>
 
-    <a href="{{ url('/admin') }}">Back to Admin</a> 
+    <a href="{{ url('/admin') }}">Back to Admin</a>
+    
+    <br><br>
 
+    <form action="{{ url('admin/logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+</form>
 </body>
 </html>

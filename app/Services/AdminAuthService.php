@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 
 class AdminAuthService
 {
@@ -33,5 +34,17 @@ class AdminAuthService
         }
 
                 return true;
+    }
+
+    public function logout(Request $request): bool
+    {
+        if ($request->session()->get('admin') === true) {
+
+            $request->session()->forget('admin');
+
+            return true;
+        }
+
+            return false;
     }
 }

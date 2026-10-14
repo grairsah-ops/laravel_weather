@@ -26,10 +26,12 @@ class WeatherParserController extends Controller
         $html = $this->weatherParser->getHtml($url);
 
         $description = $this->weatherParser->parseHtml($html);
+        $condition = $this->weatherParser->parseCondition($html);
 
         return view('parser_result', [
             'city' => $city,
-            'description' => $description
+            'description' => $description,
+            'condition' => $condition
         ]);
 
     }
