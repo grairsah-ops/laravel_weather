@@ -47,7 +47,7 @@ class WeatherParser
             'temperature' => trim($temperatureElement->item(0)->textContent),
             'humidity' => trim($humidityElement->item(0)->textContent),
             'precipitation' => trim($precipitationElement->item(0)->textContent),
-            'wind_speed' => trim($windElement->item(0)->textContent)
+            'wind_speed' => trim($windElement->item(0)->textContent),
         ];
     }
 
@@ -69,5 +69,26 @@ class WeatherParser
         $alt = $condition->item(0)->getAttribute('alt');
 
         return preg_replace('/ weather in .+$/', '', $alt);
+    }
+
+    public function parseDateAndPeriod(): array
+    {
+        $now = now();
+        $hour = $now->hour;
+
+        if ($hour < 6) {
+            $period = 'Night';
+        } elseif ($hour < 12) {
+            $period = 'Morning';
+        } elseif ($hour < 18) {
+            $period = 'Afternoon';
+        } else {
+            $period = 'Evening';
+        }
+
+        return [
+            'date' => $now->toDateString(),
+            'period' => $period,
+        ];
     }
 }
