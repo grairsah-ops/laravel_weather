@@ -6,14 +6,51 @@ class WeatherParser
 {
     public function getHtml($url)
     {
-        $html = file_get_contents($url);
+        $context = stream_context_create([
+            'http' => [
+                'header' => "Cache-Control: no-cache\r\nPragma: no-cache\r\n",
+            ],
+        ]);
+
+        $html = file_get_contents($url, false, $context);
+
+        if ($html === false) {
+            throw new \RuntimeException('Failed to download weather page.');
+        }
 
         return $html;
+    }
+
+    public function getWeatherData(string $url): array
+    {
+        $json = file_get_contents($url);
+
+        if ($json === false) {
+            throw new \RuntimeException('Failed to download weather data');
+        }
+
+        $data = json_decode($json, true);
+
+        if (!is_array($data) || !isset($data['current'])) {
+            throw new \RuntimeException('Invalid weather Api response');
+        }
+
+        $current = $data['current'];
+
+        return [
+            'time' => $current['time'],
+            'temperature' => $current['temperature_2m'],
+            'humidity' => $current['relative_humidity_2m'],
+            'precipitation' => $current['precipitation'],
+            'wind_speed' => $current['wind_speed_10m'],
+            'condition' => $current['weather_code'],
+        ];
     }
 
     public function parseHtml($html)
     {
         $dom = new \DOMDocument();
+
         @$dom->loadHTML($html);
 
         $xpath = new \DOMXPath($dom);
@@ -54,6 +91,7 @@ class WeatherParser
     public function parseCondition($html)
     {
         $dom = new \DOMDocument();
+
         @$dom->loadHTML($html);
 
         $xpath = new \DOMXPath($dom);

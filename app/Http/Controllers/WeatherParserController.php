@@ -23,16 +23,17 @@ class WeatherParserController extends Controller
         $city = City::findOrFail($cityId);
 
         $url = $city->weather_url;
-        $html = $this->weatherParser->getHtml($url);
 
-        $condition = $this->weatherParser->parseCondition($html);
-        $data = $this->weatherParser->parseHtml($html);
+        $data = $this->weatherParser->getWeatherData($url);
 
-        if ($data === null || $condition === null) {
+        if (empty($data)) {
             abort(500, 'Failed to parse weather data.');
         }
 
+        $condition = (string) $data['condition'];
+
         $datePeriod = $this->weatherParser->parseDateAndPeriod();
+
         $date = $datePeriod['date'];
         $period = $datePeriod['period'];
 

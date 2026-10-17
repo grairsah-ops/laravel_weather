@@ -37,9 +37,9 @@ class Weather extends Model
                 'period' => $period,
             ],
             [
-                'temperature' => (float) str_replace('°C', '', $data['temperature']),
-                'humidity' => (float) str_replace('%', '', $data['humidity']),
-                'precipitation' => (float) str_replace(' mm', '', $data['precipitation']),
+                'temperature' => $data['temperature'],
+                'humidity' => $data['humidity'],
+                'precipitation' => $data['precipitation'],
                 'wind_speed' => $data['wind_speed'],
                 'condition' => $condition,
             ]

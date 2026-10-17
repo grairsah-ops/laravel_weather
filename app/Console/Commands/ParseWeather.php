@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
+use App\Models\City;
+use App\Models\Weather;
+use App\Services\WeatherParser;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use App\Services\WeatherParser;
-use App\Models\City;
 
 #[Signature('weather:parse {city_id?}')]
 #[Description('Parse weather data for cities')]
@@ -29,13 +30,24 @@ class ParseWeather extends Command
             $id = $city->id;
             $url = $city->weather_url;
 
-            $html = $weatherParser->getHtml($url);
-            $description = $weatherParser->parseHtml($html);
-            
+            $data = $weatherParser->getWeatherData($url);
+
+            $datePeriod = $weatherParser->parseDateAndPeriod();
+
+            $date = $datePeriod['date'];
+            $period = $datePeriod['period'];
+
+            Weather::store(
+                $data,
+                (string) $data['condition'],
+                $id,
+                $date,
+                $period
+            );
+
             $this->info("City: {$city->name}");
-            $this->info($description);
-            
-            
+
+            dump($data);
         }
     }
 }

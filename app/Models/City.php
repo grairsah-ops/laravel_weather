@@ -10,6 +10,8 @@ class City extends Model
     protected $fillable = [
         'name',
         'weather_url',
+        'latitude',
+        'longitude'
     ];
 
     public function weather(): HasMany
