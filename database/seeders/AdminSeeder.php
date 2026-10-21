@@ -14,12 +14,14 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('admins')->insert([
-            'login' => 'admin',
-            'email' => 'admin@entry.com',
-            'hash_pass' => Hash::make(\Illuminate\Support\Str::random(64)),
-            'created_at' => now(),
-            'updated_at' => now()
-        ]);
+        DB::table('admins')->updateOrInsert(
+            ['email' => 'admin@entry.com'],
+            [
+                'login' => 'admin',
+                'hash_pass' => Hash::make(\Illuminate\Support\Str::random(64)),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
     }
 }

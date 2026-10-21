@@ -18,4 +18,5 @@ class City extends Model
     {
         return $this->hasMany(Weather::class);
     }
+
 }

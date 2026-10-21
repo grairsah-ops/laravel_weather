@@ -29,26 +29,18 @@ class WeatherParserController extends Controller
         if (empty($data)) {
             abort(500, 'Failed to parse weather data.');
         }
-
-        $condition = (string) $data['condition'];
-
-        $datePeriod = $this->weatherParser->parseDateAndPeriod();
-
-        $date = $datePeriod['date'];
-        $period = $datePeriod['period'];
-
-        $storedData = Weather::store(
-            $data,
-            $condition,
-            $cityId,
-            $date,
-            $period
+        
+        foreach ($data as $dayData) {
+           Weather::store(
+            $dayData,
+            $cityId
         );
+
+        }
 
         return view('parser_result', [
             'city' => $city,
-            'data' => $data,
-            'condition' => $condition,
+            'data' => $data
         ]);
     }
 }

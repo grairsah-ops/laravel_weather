@@ -31,23 +31,22 @@ class ParseWeather extends Command
             $url = $city->weather_url;
 
             $data = $weatherParser->getWeatherData($url);
+        
 
-            $datePeriod = $weatherParser->parseDateAndPeriod();
+            foreach ($data as $dayData) {
 
-            $date = $datePeriod['date'];
-            $period = $datePeriod['period'];
+                Weather::store($dayData, $id);
 
-            Weather::store(
-                $data,
-                (string) $data['condition'],
-                $id,
-                $date,
-                $period
-            );
+                $this->info("City: {$city->name}");
+                dump($dayData);
 
-            $this->info("City: {$city->name}");
+            }
 
-            dump($data);
+            
+            
+           
+
         }
+
     }
 }

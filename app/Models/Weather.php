@@ -10,9 +10,9 @@ class Weather extends Model
     protected $fillable = [
         'city_id',
         'date',
-        'period',
-        'temperature',
-        'condition',
+        'temperature_max',
+        'temperature_min',
+        'weather_code',
         'humidity',
         'wind_speed',
         'precipitation',
@@ -25,23 +25,20 @@ class Weather extends Model
 
     public static function store(
         array $data,
-        string $condition,
-        int $cityId,
-        string $date,
-        string $period
+        int $cityId
     ): Weather {
         return Weather::updateOrCreate(
             [
                 'city_id' => $cityId,
-                'date' => $date,
-                'period' => $period,
+                'date' => $data['date']
             ],
             [
-                'temperature' => $data['temperature'],
+                'temperature_max' => $data['temperature_max'],
+                'temperature_min' => $data['temperature_min'],
+                'weather_code' => $data['weather_code'],
                 'humidity' => $data['humidity'],
-                'precipitation' => $data['precipitation'],
                 'wind_speed' => $data['wind_speed'],
-                'condition' => $condition,
+                'precipitation' => $data['precipitation'],
             ]
         );
     }

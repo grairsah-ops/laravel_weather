@@ -4,23 +4,6 @@ namespace App\Services;
 
 class WeatherParser
 {
-    public function getHtml($url)
-    {
-        $context = stream_context_create([
-            'http' => [
-                'header' => "Cache-Control: no-cache\r\nPragma: no-cache\r\n",
-            ],
-        ]);
-
-        $html = file_get_contents($url, false, $context);
-
-        if ($html === false) {
-            throw new \RuntimeException('Failed to download weather page.');
-        }
-
-        return $html;
-    }
-
     public function getWeatherData(string $url): array
     {
         $json = file_get_contents($url);
@@ -31,102 +14,100 @@ class WeatherParser
 
         $data = json_decode($json, true);
 
-        if (!is_array($data) || !isset($data['current'])) {
-            throw new \RuntimeException('Invalid weather Api response');
+        if (
+            !is_array($data) ||
+            !isset($data['daily']) ||
+            !is_array($data['daily']) ||
+            !isset($data['hourly']) ||
+            !is_array($data['hourly'])
+        ) {
+            throw new \RuntimeException('Invalid weather API response');
         }
 
-        $current = $data['current'];
+        if (!isset($data['hourly']['relative_humidity_2m'])) {
+            throw new \RuntimeException('Hourly humidity data is missing');
+        }
 
-        return [
-            'time' => $current['time'],
-            'temperature' => $current['temperature_2m'],
-            'humidity' => $current['relative_humidity_2m'],
-            'precipitation' => $current['precipitation'],
-            'wind_speed' => $current['wind_speed_10m'],
-            'condition' => $current['weather_code'],
-        ];
-    }
+        if (!is_array($data['hourly']['relative_humidity_2m'])) {
+            throw new \RuntimeException('Invalid hourly humidity data');
+        }
 
-    public function parseHtml($html)
-    {
-        $dom = new \DOMDocument();
+        $length = count($data['hourly']['relative_humidity_2m']);
 
-        @$dom->loadHTML($html);
-
-        $xpath = new \DOMXPath($dom);
-
-        $temperatureElement = $xpath->query(
-            '//div[contains(@class, "current-conditions-panel")]//p[@class="temperature"]'
-        );
-
-        $humidityElement = $xpath->query(
-            '//table[@class="details-table"]//tr[td[contains(., "Humidity:")]]/td[2]'
-        );
-
-        $windElement = $xpath->query(
-            '//table[@class="details-table"]//tr[td[contains(., "Wind:")]]/td[2]'
-        );
-
-        $precipitationElement = $xpath->query(
-            '//table[@class="details-table"]//tr[td[contains(., "Precipitation:")]]/td[2]'
-        );
+        if ($length % 24 !== 0) {
+            throw new \RuntimeException('Invalid hourly humidity data');
+        }
 
         if (
-            $temperatureElement->length === 0 ||
-            $humidityElement->length === 0 ||
-            $precipitationElement->length === 0 ||
-            $windElement->length === 0
+            !isset($data['daily']['time']) ||
+            !is_array($data['daily']['time']) ||
+
+            !isset($data['daily']['temperature_2m_max']) ||
+            !is_array($data['daily']['temperature_2m_max']) ||
+
+            !isset($data['daily']['temperature_2m_min']) ||
+            !is_array($data['daily']['temperature_2m_min']) ||
+
+            !isset($data['daily']['precipitation_sum']) ||
+            !is_array($data['daily']['precipitation_sum']) ||
+
+            !isset($data['daily']['wind_speed_10m_max']) ||
+            !is_array($data['daily']['wind_speed_10m_max']) ||
+
+            !isset($data['daily']['weather_code']) ||
+            !is_array($data['daily']['weather_code'])
         ) {
-            return null;
+            throw new \RuntimeException('Daily weather data is missing or invalid');
         }
 
-        return [
-            'temperature' => trim($temperatureElement->item(0)->textContent),
-            'humidity' => trim($humidityElement->item(0)->textContent),
-            'precipitation' => trim($precipitationElement->item(0)->textContent),
-            'wind_speed' => trim($windElement->item(0)->textContent),
-        ];
-    }
+        if (
+            count($data['daily']['time']) !== count($data['daily']['temperature_2m_max']) ||
+            count($data['daily']['time']) !== count($data['daily']['temperature_2m_min']) ||
+            count($data['daily']['time']) !== count($data['daily']['precipitation_sum']) ||
+            count($data['daily']['time']) !== count($data['daily']['wind_speed_10m_max']) ||
+            count($data['daily']['time']) !== count($data['daily']['weather_code'])
+        ) {
+            throw new \RuntimeException('Daily arrays have different lengths');
+        }
+        
 
-    public function parseCondition($html)
-    {
-        $dom = new \DOMDocument();
-
-        @$dom->loadHTML($html);
-
-        $xpath = new \DOMXPath($dom);
-
-        $condition = $xpath->query(
-            '//div[contains(@class, "current-conditions-panel")]//img[@class="weather-icon"]'
-        );
-
-        if ($condition->length === 0) {
-            return null;
+        if (
+            count($data['daily']['time']) !== 7 ||
+            count($data['hourly']['relative_humidity_2m']) !== 168
+        ) {
+            throw new \RuntimeException('Invalid forecast data');
         }
 
-        $alt = $condition->item(0)->getAttribute('alt');
+        $weatherData = [];
 
-        return preg_replace('/ weather in .+$/', '', $alt);
-    }
+        foreach ($data['daily']['time'] as $index => $date) {
+            $temperatureMax = $data['daily']['temperature_2m_max'][$index];
+            $temperatureMin = $data['daily']['temperature_2m_min'][$index];
+            $precipitation = $data['daily']['precipitation_sum'][$index];
+            $windSpeed = $data['daily']['wind_speed_10m_max'][$index];
+            $weatherCode = $data['daily']['weather_code'][$index];
 
-    public function parseDateAndPeriod(): array
-    {
-        $now = now();
-        $hour = $now->hour;
+            $start = $index * 24;
 
-        if ($hour < 6) {
-            $period = 'Night';
-        } elseif ($hour < 12) {
-            $period = 'Morning';
-        } elseif ($hour < 18) {
-            $period = 'Afternoon';
-        } else {
-            $period = 'Evening';
+            $dailyHumidity = array_slice(
+                $data['hourly']['relative_humidity_2m'],
+                $start,
+                24
+            );
+
+            $humidity = array_sum($dailyHumidity) / 24;
+
+            $weatherData[] = [
+                'date' => $date,
+                'temperature_max' => $temperatureMax,
+                'temperature_min' => $temperatureMin,
+                'precipitation' => $precipitation,
+                'wind_speed' => $windSpeed,
+                'weather_code' => $weatherCode,
+                'humidity' => $humidity,
+            ];
         }
 
-        return [
-            'date' => $now->toDateString(),
-            'period' => $period,
-        ];
+        return $weatherData;
     }
 }

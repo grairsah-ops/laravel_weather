@@ -1,13 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Weather')
+
+@section('content')
+
     <h1>Weather</h1>
 
-    <a href="{{ url('/admin') }}">Admin</a>
-</body>
-</html>
+    <a href="{{ url('/admin') }}" class="admin-link">Admin</a>
+
+    <main>
+       @foreach($cities as $city)
+           <p>
+               <a href="{{ url('/weather/'. $city->id) }}">{{ $city->name }}</a> 
+          </p>
+       @endforeach 
+    </main>
+
+@endsection
