@@ -41,11 +41,6 @@ class ParseWeather extends Command
                 dump($dayData);
 
             }
-
-            
-            
-           
-
         }
 
     }

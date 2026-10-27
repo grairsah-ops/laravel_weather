@@ -2,6 +2,27 @@
 
 @section('title', $city->name)
 
+@php
+    $weatherClass = '';
+    $item = $weather->first();
+
+    if ($item) {
+        $code = (int) $item->weather_code;
+
+        if ($code === 0) {
+            $weatherClass = 'sunny';
+        } elseif (in_array($code, [1, 2, 3])) {
+            $weatherClass = 'cloudy';
+        } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82])) {
+            $weatherClass = 'rainy';
+        }
+    }
+
+    $cityClass = strtolower(str_replace(' ', '-', $city->name));
+@endphp
+
+@section('bodyClass', $cityClass . ' ' . $weatherClass)
+
 @section('content')
     <h1>{{ $city->name }}</h1>
 
@@ -12,25 +33,24 @@
             @if ($item->date === date('Y-m-d'))
                 <section>
                     <h2>Today — {{ $item->date }}</h2>
+
                     <p>Maximum temperature: {{ $item->temperature_max }} °C</p>
                     <p>Minimum temperature: {{ $item->temperature_min }} °C</p>
                     <p>Humidity: {{ round($item->humidity) }}%</p>
                     <p>Wind speed: {{ $item->wind_speed }} km/h</p>
                     <p>Precipitation: {{ $item->precipitation }} mm</p>
                 </section>
-
             @endif
         @endforeach
 
-            <h2>Forecast for the next few days</h2>
+        <h2>Forecast for the next few days</h2>
 
         @foreach ($weather as $item)
-            @if ($item->date !== date('Y-m-d'))
-                
-                <a href="{{ url('/weather/' . $city->id . '/' . $item->date) }}">{{ $item->date }}</a>
+            @if ($item->date > date('Y-m-d'))
+                <a href="{{ url('/weather/' . $city->id . '/' . $item->date) }}">
+                    {{ $item->date }}
+                </a>
                 <br><br>
-                
-
             @endif
         @endforeach
     </main>

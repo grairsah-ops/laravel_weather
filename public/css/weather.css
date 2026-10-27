@@ -1,32 +1,164 @@
 body {
-    background-image: url("../images/sea.jpg");
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-image: url('/images/weather-background.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    color: #263445;
 }
 
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    transform: translateY(-5px);
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 36px;
+}
 
 .admin-link {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-
-    padding: 10px 20px;
-    background-color: rgba(255, 255, 255, 0.8);
-    color: #16445b;
-
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #9baec2;
+    border-radius: 6px;
+    color: #263445;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
-
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-
-    transition: background-color 0.3s;
+    background-color: white;
+    font-size: 13px;
+    cursor: pointer;
 }
 
 .admin-link:hover {
-    background-color: rgb(255, 255, 255);
+    background-color: #e5eef8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Основная область: города слева, виджеты справа */
+.weather-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Ссылки на города */
+.cities {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.city-link {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #b7cfe5;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.88);
+    color: #23476a;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.city-link[hidden] {
+    display: none;
+}
+
+.city-link:hover {
+    background-color: #c3e0fc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Область погодных виджетов */
+.weather-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.weather-widget,
+.weather-video {
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    margin-top: -60px;
+}
+
+.weather-widget h2,
+.weather-video h2 {
+    margin-top: 0;
+}
+
+/* Видео погоды */
+.weather-video video {
+    display: block;
+    width: 100%;
+    max-width: 1500px;
+    height: auto;
+    margin-left: 25px;
+    border-radius: 12px;
+}
+
+/* Кнопка прокрутки вверх */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #b7cfe5;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #23476a;
+    font-size: 22px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.back-to-top:hover {
+    background-color: #c3e0fc;
+}
+
+/* Адаптация для узких экранов */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .weather-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cities {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .city-link {
+        width: 130px;
+    }
+
+    .weather-video {
+        padding: 10px;
+    }
 }

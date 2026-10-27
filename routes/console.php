@@ -8,4 +8,4 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('weather:parse')->everyThirtyMinutes();
+Schedule::command('weather:parse')->twiceDaily(0, 12);

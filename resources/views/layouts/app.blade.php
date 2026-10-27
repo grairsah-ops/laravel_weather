@@ -7,11 +7,23 @@
 
     <title>@yield('title', 'Weather')</title>
 
-    <link rel="stylesheet" href="{{ asset('css/weather.css') }}">
-</head>
-<body>
+    
+    
+<link rel="stylesheet" href="{{ asset('css/common.css') }}">
 
-    @yield('content')
+@if (request()->route('date'))
+    <link rel="stylesheet" href="{{ asset('css/page/page.css') }}">
+@elseif (request()->route('id'))
+    <link rel="stylesheet" href="{{ asset('css/page/page.css') }}">
+@else
+    <link rel="stylesheet" href="{{ asset('css/weather.css') }}">
+@endif
+
+
+</head>
+<body id="top" class="@yield('bodyClass')">
+    
+     @yield('content')
 
 </body>
 </html>
