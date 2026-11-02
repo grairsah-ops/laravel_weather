@@ -1,3 +1,4 @@
+
 body {
     margin: 0;
     padding: 30px;
@@ -14,7 +15,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 35px;
+    margin-bottom: 5px;
     transform: translateY(-5px);
 }
 
@@ -38,6 +39,15 @@ body {
 .admin-link:hover {
     background-color: #e5eef8;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Поиск городов */
+.city-search {
+    margin-bottom: 20px;
+}
+
+#resetSearch {
+    cursor: pointer;
 }
 
 /* Основная область: города слева, виджеты справа */
@@ -98,7 +108,7 @@ body {
     border: none;
     border-radius: 12px;
     background-color: transparent;
-    margin-top: -60px;
+    margin-top: -120px;
 }
 
 .weather-widget h2,
@@ -109,10 +119,11 @@ body {
 /* Видео погоды */
 .weather-video video {
     display: block;
-    width: 100%;
+    width: 80%;
     max-width: 1500px;
     height: auto;
-    margin-left: 25px;
+    margin-left: 145px;
+    margin-top: 20px;
     border-radius: 12px;
 }
 
@@ -162,3 +173,5 @@ body {
         padding: 10px;
     }
 }
+
+

@@ -11,9 +11,9 @@
 
         if ($code === 0) {
             $weatherClass = 'sunny';
-        } elseif (in_array($code, [1, 2, 3])) {
+        } elseif (in_array($code, [1, 2, 3, 45, 48])) {
             $weatherClass = 'cloudy';
-        } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82])) {
+        } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82, 95])) {
             $weatherClass = 'rainy';
         }
     }

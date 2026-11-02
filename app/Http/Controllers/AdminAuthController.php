@@ -17,7 +17,7 @@ class AdminAuthController extends Controller
 
     public function form()
     {
-        return view('admin_auth_form');
+        return view('admin.login');
     }
 
     public function login(Request $request)

@@ -37,8 +37,8 @@ class WeatherParserController extends Controller
         );
 
         }
-
-        return view('parser_result', [
+        
+        return view('admin.parser_result', [
             'city' => $city,
             'data' => $data
         ]);

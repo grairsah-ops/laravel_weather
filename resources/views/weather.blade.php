@@ -21,6 +21,10 @@
             aria-label="Search for a city"
         >
 
+        <button type="button" id="resetSearch">
+            Reset
+        </button>
+
         <p id="noCitiesFound" hidden>
             No cities found.
         </p>
@@ -54,28 +58,39 @@
     <a href="#top" class="back-to-top" aria-label="Наверх">↑</a>
 
     <script>
-        const searchInput = document.getElementById('citySearch');
-        const cityCards = document.querySelectorAll('.city-link');
-        const noCitiesFound = document.getElementById('noCitiesFound');
+    const searchInput = document.getElementById('citySearch');
+    const cityCards = document.querySelectorAll('.city-link');
+    const noCitiesFound = document.getElementById('noCitiesFound');
+    const resetButton = document.getElementById('resetSearch');
 
-        searchInput.addEventListener('input', function() {
-            const cityName = searchInput.value.trim().toLowerCase();
+    searchInput.addEventListener('input', function() {
+        const cityName = searchInput.value.trim().toLowerCase();
 
-            let foundCities = 0;
+        let foundCities = 0;
 
-            cityCards.forEach(function(cityCard) {
-                const cityText = cityCard.textContent.trim().toLowerCase();
+        cityCards.forEach(function(cityCard) {
+            const cityText = cityCard.textContent.trim().toLowerCase();
 
-                const isMatch = cityText.includes(cityName);
+            const isMatch = cityText.includes(cityName);
 
-                cityCard.hidden = !isMatch;
+            cityCard.hidden = !isMatch;
 
-                if (isMatch) {
-                    foundCities++;
-                }
-            });
-
-            noCitiesFound.hidden = foundCities > 0;
+            if (isMatch) {
+                foundCities++;
+            }
         });
-    </script>
+
+        noCitiesFound.hidden = foundCities > 0;
+    });
+
+    resetButton.addEventListener('click', function() {
+        searchInput.value = '';
+
+        cityCards.forEach(function(cityCard) {
+            cityCard.hidden = false;
+        });
+
+        noCitiesFound.hidden = true;
+    });
+</script>
 @endsection

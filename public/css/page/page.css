@@ -1,0 +1,34 @@
+
+/* Настройки фона страницы */
+body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Фоны для Buenos Aires */
+body.buenos-aires.sunny {
+    background-image: url('/images/weather/buenos-aires/sunny.jpg');
+}
+
+body.buenos-aires.cloudy {
+    background-image: url('/images/weather/buenos-aires/cloudy.jpg');
+}
+
+body.buenos-aires.rainy {
+    background-image: url('/images/weather/buenos-aires/rainy.png');
+}
+
+/* Фоны для New York */
+body.new-york.sunny {
+    background-image: url('/images/weather/new-york/sunny.jpg');
+}
+
+body.new-york.cloudy {
+    background-image: url('/images/weather/new-york/cloudy.jpg');
+}
+
+body.new-york.rainy {
+    background-image: url('/images/weather/new-york/rainy.jpg');
+}

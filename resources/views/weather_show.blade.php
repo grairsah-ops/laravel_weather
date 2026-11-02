@@ -8,7 +8,7 @@
 
     if ($item) {
         $code = (int) $item->weather_code;
-
+        
         if ($code === 0) {
             $weatherClass = 'sunny';
         } elseif (in_array($code, [1, 2, 3])) {
@@ -24,10 +24,12 @@
 @section('bodyClass', $cityClass . ' ' . $weatherClass)
 
 @section('content')
-    <h1>{{ $city->name }}</h1>
 
-    <a href="{{ url('/admin') }}" class="admin-link">Admin</a>
+    <div class="page-header">
+        <h1>{{ $city->name }}</h1>
 
+        <a href="{{ url('/admin') }}" class="admin-link">Admin</a>
+    </div>
     <main>
         @foreach ($weather as $item)
             @if ($item->date === date('Y-m-d'))
@@ -39,6 +41,7 @@
                     <p>Humidity: {{ round($item->humidity) }}%</p>
                     <p>Wind speed: {{ $item->wind_speed }} km/h</p>
                     <p>Precipitation: {{ $item->precipitation }} mm</p>
+                    <p>{{ ucfirst($weatherClass) }}</p>
                 </section>
             @endif
         @endforeach

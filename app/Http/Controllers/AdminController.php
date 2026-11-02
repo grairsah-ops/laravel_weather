@@ -10,7 +10,7 @@ class AdminController extends Controller
     public function index()
     {
         $cities = City::all();
-        return view('admin', [
+        return view('admin.index', [
             'cities' => $cities
         ]);
         
