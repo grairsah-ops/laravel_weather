@@ -1,0 +1,264 @@
+
+/* Общие настройки административных страниц */
+body.admin-page {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    color: #263445;
+    position: relative;
+
+    background-image: url('/images/admin.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Заголовки */
+body.admin-page h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Фон страницы Parser Result */
+body.admin-page.parser-result-page {
+    background-image: url('/images/admin parse.png');
+}
+
+/* Карточка входа администратора */
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 50px auto;
+    padding: 35px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #23476a;
+}
+
+.login-description {
+    margin-bottom: 30px;
+    text-align: center;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Горизонтальное расположение полей */
+.form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+/* Поля формы */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #263445;
+}
+
+.form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b7cfe5;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #397bb5;
+    box-shadow: 0 0 5px rgba(57, 123, 181, 0.25);
+}
+
+/* Переключатель пароля */
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    padding-bottom: 12px;
+    font-size: 13px;
+    color: #526477;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Кнопка входа */
+.login-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #28689e;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #194d79;
+}
+
+/* Навигация административной панели */
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Кнопки административной панели */
+.admin-button {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #9baec2;
+    border-radius: 6px;
+    background-color: white;
+    color: #263445;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-button:hover {
+    background-color: #e5eef8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Расположение навигации */
+.admin-header {
+    position: absolute;
+    top: 40px;
+    right: 30px;
+}
+
+body.parser-result-page main a:not(.back-to-top) {
+    background-color: #d9efff;
+    color: #263445;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+body.parser-result-page a:hover {
+    background-color: #bce2fa;
+}
+
+/* Текст на странице Parser Result */
+body.admin-page.parser-result-page main p:not(.weather-date) {
+    color: #23476a;
+}
+
+body.admin-page.parser-result-page main h1,
+body.admin-page.parser-result-page main h2 {
+    color: #3979ad;
+}
+
+/* Кнопка редактирования погоды */
+.edit-link {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #9baec2;
+    border-radius: 6px;
+    background-color: white;
+    color: #263445;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-link:hover {
+    background-color: #e5eef8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Форма редактирования погоды */
+.edit-weather-form {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Поля формы */
+.edit-weather-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-weather-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #263445;
+}
+
+.edit-weather-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #b7cfe5;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Кнопка обновления */
+.edit-weather-form button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #28689e;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-weather-form button:hover {
+    background-color: #194d79;
+}
+
+/* Кнопка возврата наверх */
+a.back-to-top {
+    position: fixed;
+    z-index: 1000;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #28689e;
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+a.back-to-top:hover {
+    background-color: #194d79;
+}

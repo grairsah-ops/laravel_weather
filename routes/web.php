@@ -13,11 +13,20 @@ Route::get('/weather/{id}/{date}', [WeatherController::class, 'showDate']);
 Route::get('/admin/auth/form', [AdminAuthController::class, 'form']);
 Route::post('/admin/auth', [AdminAuthController::class, 'login'])->name('admin.auth.login');
 Route::get('/admin', [AdminController::class, 'index'])
-    ->middleware('admin');
+    ->middleware('admin')
+    ->name('admin.index');
 
 Route::post('/admin/weather/parser', [WeatherParserController::class, 'run'])
     ->middleware('admin');
 
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
+    ->middleware('admin');
+Route::get('/admin/weather/{id}/edit', [AdminController::class, 'edit'])
+    ->middleware('admin');
+Route::put('/admin/weather/{id}', [AdminController::class, 'update'])
+    ->middleware('admin');
+Route::get('/admin/add_city', [AdminController::class, 'addCityForm'])
+    ->middleware('admin');
+Route::post('/admin/add_city', [AdminController::class, 'addCity'])
     ->middleware('admin');
 

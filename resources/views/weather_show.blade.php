@@ -27,7 +27,7 @@
 
     <div class="page-header">
         <h1>{{ $city->name }}</h1>
-
+         <p id="top"></p>
         <a href="{{ url('/admin') }}" class="admin-link">Admin</a>
     </div>
     <main>
@@ -50,11 +50,12 @@
 
         @foreach ($weather as $item)
             @if ($item->date > date('Y-m-d'))
-                <a href="{{ url('/weather/' . $city->id . '/' . $item->date) }}">
+                <a class="forecast-link" href="{{ url('/weather/' . $city->id . '/' . $item->date) }}">
                     {{ $item->date }}
                 </a>
                 <br><br>
             @endif
         @endforeach
     </main>
+    <a href="#top" class="back-to-top" aria-label="Наверх">↑</a>
 @endsection
