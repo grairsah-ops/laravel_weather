@@ -3,18 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Services\AdminAuthService;
+use Illuminate\Support\Facades\Auth;
 
 class AdminAuthController extends Controller
 {
-    private AdminAuthService $adminAuthService;
-
-    public function __construct(AdminAuthService $adminAuthService)
-    {
-        $this->adminAuthService = $adminAuthService;
-    }
-
-
     public function form()
     {
         return view('admin.login');
@@ -22,29 +14,26 @@ class AdminAuthController extends Controller
 
     public function login(Request $request)
     {
-        $login = $request->input('login');
-        $email = $request->input('email');
-        $password = $request->input('password');
-        
-        $answer = $this->adminAuthService->check($login, $email, $password);
+        $credentials = $request->only('login', 'email', 'password');
 
-        if ($answer) {
+        if (Auth::guard('admin')->attempt($credentials)) {
+
             $request->session()->regenerate();
-
-            $request->session()->put('admin', true);
 
             return redirect('/admin');
         }
 
         return response('Unauthorized', 401);
-
     }
 
     public function logout(Request $request)
     {
-        $this->adminAuthService->logout($request);
-        
+        Auth::guard('admin')->logout();
 
-            return redirect('/');
+        $request->session()->invalidate();
+
+        $request->session()->regenerateToken();
+
+        return redirect('/');
     }
 }

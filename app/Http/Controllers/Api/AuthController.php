@@ -3,27 +3,42 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
+use App\Services\AdminAuthService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
+    private AdminAuthService $adminAuthService;
+
+    public function __construct(AdminAuthService $adminAuthService)
+    {
+        $this->adminAuthService = $adminAuthService;
+    }
+
+    public function login(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8',
+            'email' => 'required|email',
+            'password' => 'required|string',
         ]);
 
-        $user = User::create($validated);
-        $token = $user->createToken('weather-api')->plainTextToken;
+        $admin = $this->adminAuthService->checkForApi(
+            $validated['email'],
+            $validated['password']
+        );
+        if (!$admin) {
+            return response()->json([
+                'message' => 'Invalid credentials',
+            ], 401);
+        }
+
+        $token = $admin->createToken('weather-api')->plainTextToken;
 
         return response()->json([
-            'user' => $user,
+            'admin' => $admin,
             'token' => $token,
-        ], 201);
+        ]);
+
     }
 
     public function logout(Request $request)
@@ -56,29 +71,5 @@ class AuthController extends Controller
                 'expires_at',
             ])
         );
-    }
-
-    public function login(Request $request)
-    {
-        $validated = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
-
-        $user = User::where('email', $validated['email'])->first();
-
-        if (! $user || ! Hash::check($validated['password'], $user->password)) {
-            return response()->json([
-                'message' => 'Invalid credentials',
-            ], 401);
-        }
-
-        $token = $user->createToken('weather-api')->plainTextToken;
-
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ]);
-
     }
 }
