@@ -262,3 +262,53 @@ a.back-to-top {
 a.back-to-top:hover {
     background-color: #194d79;
 }
+
+.add-city-link {
+    box-sizing: border-box;
+    display: inline-block;
+    width: 150px;
+    padding: 8px 12px;
+    background-color: rgb(159, 159, 189);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.add-city-link:hover {
+    transform: scale(1.1);
+    background-color: blue;
+    cursor: pointer;
+}
+
+.add-city-form {
+    box-sizing: content-box;
+    width: 800px;
+    border: 2px solid rgb(52, 52, 143);
+    padding: 50px 10px;
+    margin: 60px auto;
+    border-radius: 12px;
+
+}
+
+.city-fields {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    
+}
+
+.add {
+    display: block;
+    width: 200px;
+    margin: 50px auto 0;
+    cursor: pointer;
+}
+
+.add:hover {
+    background-color: blue;
+
+}

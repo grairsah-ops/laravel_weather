@@ -35,7 +35,7 @@
             <p>Maximum temperature: {{ $item->temperature_max }} °C</p>
             <p>Minimum temperature: {{ $item->temperature_min }} °C</p>
             <p>Humidity: {{ round($item->humidity) }}%</p>
-            <p>Wind speed: {{ $item->wind_speed }} km/h</p>
+            <p>Wind speed: {{ round($item->wind_speed, 2) }} m/s</p>
             <p>Precipitation: {{ $item->precipitation }} mm</p>
 
             @if ($weatherClass === 'sunny')

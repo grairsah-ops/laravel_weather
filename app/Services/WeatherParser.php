@@ -83,8 +83,9 @@ class WeatherParser
         foreach ($data['daily']['time'] as $index => $date) {
             $temperatureMax = $data['daily']['temperature_2m_max'][$index];
             $temperatureMin = $data['daily']['temperature_2m_min'][$index];
+            $temperature = ($temperatureMax + $temperatureMin) / 2;
             $precipitation = $data['daily']['precipitation_sum'][$index];
-            $windSpeed = $data['daily']['wind_speed_10m_max'][$index];
+            $windSpeed = $data['daily']['wind_speed_10m_max'][$index] / 3.6;
             $weatherCode = $data['daily']['weather_code'][$index];
 
             $start = $index * 24;
@@ -101,6 +102,7 @@ class WeatherParser
                 'date' => $date,
                 'temperature_max' => $temperatureMax,
                 'temperature_min' => $temperatureMin,
+                'temperature' => $temperature,
                 'precipitation' => $precipitation,
                 'wind_speed' => $windSpeed,
                 'weather_code' => $weatherCode,

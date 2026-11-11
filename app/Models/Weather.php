@@ -12,6 +12,7 @@ class Weather extends Model
         'date',
         'temperature_max',
         'temperature_min',
+        'temperature',
         'weather_code',
         'humidity',
         'wind_speed',
@@ -35,6 +36,7 @@ class Weather extends Model
             [
                 'temperature_max' => $data['temperature_max'],
                 'temperature_min' => $data['temperature_min'],
+                'temperature' => $data['temperature'],
                 'weather_code' => $data['weather_code'],
                 'humidity' => $data['humidity'],
                 'wind_speed' => $data['wind_speed'],

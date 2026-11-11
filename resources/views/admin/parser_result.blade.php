@@ -23,7 +23,7 @@
             <p>Maximum temperature: {{ $elem['temperature_max'] }} °C</p>
             <p>Minimum temperature: {{ $elem['temperature_min'] }} °C</p>
             <p>Humidity: {{ round($elem['humidity']) }} %</p>
-            <p>Wind speed: {{ $elem['wind_speed'] }} km/h</p>
+            <p>Wind speed: {{ round($elem['wind_speed'], 2) }} m/s</p>
             <p>Precipitation: {{ $elem['precipitation'] }} mm</p>
 
             @php

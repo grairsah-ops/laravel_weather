@@ -2,13 +2,15 @@
 
 @section('title', 'Admin')
 
-<a href="{{ url('/admin/add_city') }}" class="add-city-link">
-  Add City
-</a>
-
 @section('content')
 
     <h1>Admin</h1>
+    
+
+    <a href="{{ url('/admin/add_city') }}" class="add-city-link">
+        Add City
+    </a>
+
 
     @foreach ($cities as $city)
         <h2>{{ $city->name }}</h2>
@@ -30,7 +32,7 @@
             <p>Maximum temperature: {{ $item->temperature_max }} °C </p>
             <p>Minimum temperature: {{ $item->temperature_min }} °C</p>
             <p>Humidity: {{ round($item->humidity) }}%</p>
-            <p>Wind speed: {{ $item->wind_speed }} km/h</p>
+            <p>Wind speed: {{ round($item->wind_speed, 2) }} m/s</p>
             <p>Precipitation: {{ $item->precipitation }} mm</p>
             <p>Weather code: {{ $item->weather_code }}</p>
             <br>

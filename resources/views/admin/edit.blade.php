@@ -23,8 +23,8 @@
         <label for="humidity">Humidity (%):</label>
         <input type="number" name="humidity" id="humidity" value="{{ old('humidity', round($weather->humidity)) }}" min="0" max="100" step="any" required>
 
-        <label for="wind_speed">Wind Speed (km/h):</label>
-        <input type="number" name="wind_speed" id="wind_speed" value="{{ old('wind_speed', $weather->wind_speed) }}" min="0" step="any"required>
+        <label for="wind_speed">Wind Speed (m/s):</label>
+        <input type="number" name="wind_speed" id="wind_speed" value="{{ old('wind_speed', $weather->wind_speed) }}" min="0" step="any" required>
 
         <label for="precipitation">Precipitation (mm):</label>
         <input type="number" name="precipitation" id="precipitation" value="{{ old('precipitation', $weather->precipitation) }}" min="0" step="any" required>
