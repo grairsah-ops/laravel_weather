@@ -19,7 +19,7 @@ class WeatherController extends Controller
 
         if (!$city) {
             return response()->json([
-                'message' => 'City not found',
+                'message' => 'city not found',
             ], 404);
         }
         
@@ -28,7 +28,7 @@ class WeatherController extends Controller
 
         if (!$weather) {
             return response()->json([
-                'message' => 'Date not found',
+                'message' => 'date not found',
             ], 404);
         }
 

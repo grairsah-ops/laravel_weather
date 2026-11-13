@@ -7,7 +7,7 @@ body {
     background-attachment: fixed;
 }
 
-/* Фоны для Buenos Aires */
+/* Buenos Aires */
 body.buenos-aires.sunny {
     background-image: url('/images/weather/buenos-aires/sunny.jpg');
 }
@@ -20,7 +20,16 @@ body.buenos-aires.rainy {
     background-image: url('/images/weather/buenos-aires/rainy.png');
 }
 
-/* Фоны для New York */
+body.buenos-aires.stormy {
+    background-image: url('/images/weather/buenos-aires/stormy.jpg');
+}
+
+body.buenos-aires.foggy {
+    background-image: url('/images/weather/buenos-aires/foggy.jpg');
+}
+
+
+/* New York */
 body.new-york.sunny {
     background-image: url('/images/weather/new-york/sunny.jpg');
 }
@@ -31,4 +40,38 @@ body.new-york.cloudy {
 
 body.new-york.rainy {
     background-image: url('/images/weather/new-york/rainy.jpg');
+}
+
+body.new-york.foggy {
+    background-image: url('/images/weather/new-york/foggy.jpg');
+}
+
+body.new-york.stormy {
+    background-image: url('/images/weather/new-york/stormy.jpg');
+}
+
+body.new-york.snowy {
+    background-image: url('/images/weather/new-york/snowy.jpg');
+}
+
+
+/* Lisbon */
+body.lisbon.sunny {
+    background-image: url('/images/weather/lisbon/sunny.jpg');
+}
+
+body.lisbon.rainy {
+    background-image: url('/images/weather/lisbon/rainy.jpg');
+}
+
+body.lisbon.cloudy {
+    background-image: url('/images/weather/lisbon/cloudy.jpg');
+}
+
+body.lisbon.stormy {
+    background-image: url('/images/weather/lisbon/stormy.jpg');
+}
+
+body.lisbon.foggy {
+    background-image: url('/images/weather/lisbon/foggy.jpg');
 }

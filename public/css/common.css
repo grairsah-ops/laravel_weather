@@ -52,7 +52,8 @@ a {
 
 /* Белый текст только на страницах погоды */
 body.buenos-aires,
-body.new-york {
+body.new-york,
+body.lisbon {
     color: #ffffff;
     text-shadow:
         1px 1px 2px #001a33,
@@ -62,14 +63,16 @@ body.new-york {
 
 /* Ссылки прогноза */
 body.buenos-aires main a,
-body.new-york main a {
+body.new-york main a,
+body.lisbon main a {
     color: #ffffff;
     font-weight: bold;
 }
 
 /* При наведении мыши */
 body.buenos-aires main a:hover,
-body.new-york main a:hover {
+body.new-york main a:hover,
+body.lisbon main a:hover {
     color: yellow;
 }
 

@@ -29,6 +29,11 @@
             <a href="{{ url('/admin/weather/' . $item->id . '/edit') }}" class="edit-link">
                 Edit Weather
             </a>
+
+            <a href="{{ url('/api/weather') }}?city={{ urlencode($city->name) }}&date={{ $item->date }}"
+                target="_blank" class="edit-link">
+                View JSON
+            </a>
             <p>Maximum temperature: {{ $item->temperature_max }} °C </p>
             <p>Minimum temperature: {{ $item->temperature_min }} °C</p>
             <p>Humidity: {{ round($item->humidity) }}%</p>

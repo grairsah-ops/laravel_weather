@@ -4,7 +4,7 @@
 
 @php
     $weatherClass = '';
-    $item = $weather->first();
+    $item = $weather->firstWhere('date', date('Y-m-d'));
 
     if ($item) {
         $code = (int) $item->weather_code;
@@ -13,8 +13,14 @@
             $weatherClass = 'sunny';
         } elseif (in_array($code, [1, 2, 3])) {
             $weatherClass = 'cloudy';
-        } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82])) {
+        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82])) {
             $weatherClass = 'rainy';
+        } elseif (in_array($code, [45, 48])) {
+            $weatherClass = 'foggy';
+        } elseif (in_array($code, [71, 73, 75, 77, 85, 86])) {
+            $weatherClass = 'snowy';
+        } elseif (in_array($code, [95, 96, 99])) {
+            $weatherClass = 'stormy';
         }
     }
 
@@ -39,7 +45,7 @@
                     <p>Maximum temperature: {{ $item->temperature_max }} °C</p>
                     <p>Minimum temperature: {{ $item->temperature_min }} °C</p>
                     <p>Humidity: {{ round($item->humidity) }}%</p>
-                    <p>Wind speed: {{ $item->wind_speed }} km/h</p>
+                    <p>Wind speed: {{ round($item->wind_speed, 2) }} m/s</p>
                     <p>Precipitation: {{ $item->precipitation }} mm</p>
                     <p>{{ ucfirst($weatherClass) }}</p>
                 </section>

@@ -6,6 +6,8 @@
 
 <h1>Add City</h1>
 
+<a href="{{ url('/admin') }}" class="admin-button">Back to Admin</a>
+
 <div class="add-city-form">
 
 <form action="{{ url('/admin/add_city') }}" method="POST">

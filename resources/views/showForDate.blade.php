@@ -11,10 +11,16 @@
 
         if ($code === 0) {
             $weatherClass = 'sunny';
-        } elseif (in_array($code, [1, 2, 3, 45, 48])) {
+        } elseif (in_array($code, [1, 2, 3])) {
             $weatherClass = 'cloudy';
-        } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82, 95])) {
+        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82])) {
             $weatherClass = 'rainy';
+        } elseif (in_array($code, [45, 48])) {
+            $weatherClass = 'foggy';
+        } elseif (in_array($code, [71, 73, 75, 77, 85, 86])) {
+            $weatherClass = 'snowy';
+        } elseif (in_array($code, [95, 96, 99])) {
+            $weatherClass = 'stormy';
         }
     }
 @endphp
@@ -44,6 +50,12 @@
                 <p>Cloudy</p>
             @elseif ($weatherClass === 'rainy')
                 <p>Rainy</p>
+            @elseif ($weatherClass === 'foggy')
+                <p>Foggy</p>
+             @elseif ($weatherClass === 'snowy')
+                <p>Snowy</p>
+            @elseif ($weatherClass === 'stormy')
+                <p>Stormy</p>
             @endif
         </section>
     @endif
