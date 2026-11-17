@@ -24,6 +24,15 @@
                 Run Parser — {{ $city->name }}
             </button>
         </form>
+        <form action="{{ url('/admin/weather/gov-parser') }}" method="POST">
+    @csrf
+
+    <input type="hidden" name="city_id" value="2">
+
+    <button type="submit">
+        Run Weather.gov Parser — New York
+    </button>
+</form>
         @foreach ($city->weather as $item)
             <p>Date: {{ $item->date }}</p>
             <a href="{{ url('/admin/weather/' . $item->id . '/edit') }}" class="edit-link">

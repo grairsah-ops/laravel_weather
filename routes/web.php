@@ -18,7 +18,8 @@ Route::get('/admin', [AdminController::class, 'index'])
 
 Route::post('/admin/weather/parser', [WeatherParserController::class, 'run'])
     ->middleware('admin');
-
+Route::post('/admin/weather/gov-parser', [WeatherParserController::class,'runWeatherGovParser'])
+    ->middleware('admin');
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
     ->middleware('admin');
 Route::get('/admin/weather/{id}/edit', [AdminController::class, 'edit'])

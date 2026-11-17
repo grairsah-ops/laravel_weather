@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\City;
+use Illuminate\Database\Seeder;
 
 class CitySeeder extends Seeder
 {
@@ -13,22 +12,25 @@ class CitySeeder extends Seeder
      */
     public function run(): void
     {
-    City::updateOrCreate(
-        ['name' => 'Buenos Aires'],
-        [
-            'weather_url' => 'https://api.open-meteo.com/v1/forecast?latitude=-34.60&longitude=-58.38&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&hourly=relative_humidity_2m&forecast_days=7&timezone=America%2FArgentina%2FBuenos_Aires',
-            'latitude' => -34.60,
-            'longitude' => -58.38,
-        ]
-    );
+        City::updateOrCreate(
+            ['name' => 'Buenos Aires'],
+            [
+                'weather_url' => 'https://api.open-meteo.com/v1/forecast?latitude=-34.60&longitude=-58.38&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&hourly=relative_humidity_2m&forecast_days=7&timezone=America%2FArgentina%2FBuenos_Aires',
+                'latitude' => -34.60,
+                'longitude' => -58.38,
+            ]
+        );
 
-    City::updateOrCreate(
-        ['name' => 'New York'],
-        [
-            'weather_url' => 'https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.0060&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&hourly=relative_humidity_2m&forecast_days=7&timezone=America%2FNew_York',
-            'latitude' => 40.71,
-            'longitude' => -74.01,
-        ]
-    );
+        City::updateOrCreate(
+            ['name' => 'New York'],
+            [
+                'weather_url' => 'https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.0060&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&hourly=relative_humidity_2m&forecast_days=7&timezone=America%2FNew_York',
+                'latitude' => 40.71,
+                'longitude' => -74.01,
+                'weather_gov_url' => 'https://forecast.weather.gov/MapClick.php?lat=40.7128&lon=-74.0060',
+                'precipitation_url' => 'https://www.stormstation247.com/weather/ny/station/dcp/nyc',
+            ]
+        );
+
     }
 }
