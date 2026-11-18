@@ -17,6 +17,7 @@ class CurrentWeather extends Model
         'wind_gust',
         'precipitation',
         'precipitation_unit',
+        'condition',
     ];
 
     public function city()

@@ -2,26 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\City;
 use App\Models\Weather;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     public function index()
     {
         $cities = City::with('weather')->get();
+
         return view('admin.index', [
-            'cities' => $cities
+            'cities' => $cities,
         ]);
-        
+
     }
 
     public function edit($id)
     {
         $weather = Weather::find($id);
 
-        if (!$weather) {
+        if (! $weather) {
             abort(404);
         }
 
@@ -33,9 +34,9 @@ class AdminController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'temperature_max' =>'required|numeric',
-            'temperature_min' =>'required|numeric',
-            'humidity' =>'required|numeric|min:0|max:100',
+            'temperature_max' => 'required|numeric',
+            'temperature_min' => 'required|numeric',
+            'humidity' => 'required|numeric|min:0|max:100',
             'wind_speed' => 'required|numeric|min:0',
             'precipitation' => 'required|numeric|min:0',
             'weather_code' => 'required|integer|min:0',
@@ -43,7 +44,7 @@ class AdminController extends Controller
 
         $weather = Weather::findOrFail($id);
         $weather->update($validated);
-        if (!$weather) {
+        if (! $weather) {
             abort(404);
         }
 
@@ -72,6 +73,7 @@ class AdminController extends Controller
             'longitude' => $validated['longitude'],
             'weather_url' => $validated['weather_url'],
         ]);
+
         return redirect()->route('admin.index')->with('success', 'City added successfully.');
     }
 }

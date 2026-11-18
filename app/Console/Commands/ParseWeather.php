@@ -31,7 +31,6 @@ class ParseWeather extends Command
             $url = $city->weather_url;
 
             $data = $weatherParser->getWeatherData($url);
-        
 
             foreach ($data as $dayData) {
 

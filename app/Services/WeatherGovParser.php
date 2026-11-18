@@ -25,6 +25,14 @@ class WeatherGovParser
         $weatherGovDom = new DOMDocument;
         @$weatherGovDom->loadHTML($weatherGovHtml);
         $weatherGovXPath = new DOMXPath($weatherGovDom);
+        $conditionElements = $weatherGovXPath->query('//li[@class="forecast-tombstone"][1]//div[@class="tombstone-container"]/p[@class="short-desc"]');
+        $conditionElement = $conditionElements->item(0);
+
+        if ($conditionElement === null) {
+            throw new \RuntimeException('Data not found');
+        }
+
+        $condition = $conditionElement->textContent;
 
         $temperatureElements = $weatherGovXPath->query('//p[@class="myforecast-current-lrg"]');
         $temperatureElement = $temperatureElements->item(0);
@@ -69,7 +77,7 @@ class WeatherGovParser
             $wind_speed = (int) $windMatches[1];
             $wind_gust = isset($windMatches[2]) ? (int) $windMatches[2] : 0;
         }
-
+        // sjuda
         $precipitationHtml = file_get_contents($precipitationUrl);
 
         if ($precipitationHtml === false) {
@@ -77,7 +85,7 @@ class WeatherGovParser
         }
 
         $precipitationDom = new DOMDocument;
-        $precipitationDom->loadHTML($precipitationHtml);
+        @$precipitationDom->loadHTML($precipitationHtml);
 
         $precipitationXPath = new DOMXPath($precipitationDom);
         $precipitationElements = $precipitationXPath->query("//div[@class='fig' and contains(., 'Precipitation today')]/dt/following-sibling::dd/b");
@@ -96,6 +104,7 @@ class WeatherGovParser
             'wind_speed' => $wind_speed,
             'wind_gust' => $wind_gust,
             'precipitation' => $precipitation,
+            'condition' => $condition,
         ];
 
     }

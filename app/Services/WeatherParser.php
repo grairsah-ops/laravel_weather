@@ -15,20 +15,20 @@ class WeatherParser
         $data = json_decode($json, true);
 
         if (
-            !is_array($data) ||
-            !isset($data['daily']) ||
-            !is_array($data['daily']) ||
-            !isset($data['hourly']) ||
-            !is_array($data['hourly'])
+            ! is_array($data) ||
+            ! isset($data['daily']) ||
+            ! is_array($data['daily']) ||
+            ! isset($data['hourly']) ||
+            ! is_array($data['hourly'])
         ) {
             throw new \RuntimeException('Invalid weather API response');
         }
 
-        if (!isset($data['hourly']['relative_humidity_2m'])) {
+        if (! isset($data['hourly']['relative_humidity_2m'])) {
             throw new \RuntimeException('Hourly humidity data is missing');
         }
 
-        if (!is_array($data['hourly']['relative_humidity_2m'])) {
+        if (! is_array($data['hourly']['relative_humidity_2m'])) {
             throw new \RuntimeException('Invalid hourly humidity data');
         }
 
@@ -39,23 +39,23 @@ class WeatherParser
         }
 
         if (
-            !isset($data['daily']['time']) ||
-            !is_array($data['daily']['time']) ||
+            ! isset($data['daily']['time']) ||
+            ! is_array($data['daily']['time']) ||
 
-            !isset($data['daily']['temperature_2m_max']) ||
-            !is_array($data['daily']['temperature_2m_max']) ||
+            ! isset($data['daily']['temperature_2m_max']) ||
+            ! is_array($data['daily']['temperature_2m_max']) ||
 
-            !isset($data['daily']['temperature_2m_min']) ||
-            !is_array($data['daily']['temperature_2m_min']) ||
+            ! isset($data['daily']['temperature_2m_min']) ||
+            ! is_array($data['daily']['temperature_2m_min']) ||
 
-            !isset($data['daily']['precipitation_sum']) ||
-            !is_array($data['daily']['precipitation_sum']) ||
+            ! isset($data['daily']['precipitation_sum']) ||
+            ! is_array($data['daily']['precipitation_sum']) ||
 
-            !isset($data['daily']['wind_speed_10m_max']) ||
-            !is_array($data['daily']['wind_speed_10m_max']) ||
+            ! isset($data['daily']['wind_speed_10m_max']) ||
+            ! is_array($data['daily']['wind_speed_10m_max']) ||
 
-            !isset($data['daily']['weather_code']) ||
-            !is_array($data['daily']['weather_code'])
+            ! isset($data['daily']['weather_code']) ||
+            ! is_array($data['daily']['weather_code'])
         ) {
             throw new \RuntimeException('Daily weather data is missing or invalid');
         }
@@ -69,7 +69,6 @@ class WeatherParser
         ) {
             throw new \RuntimeException('Daily arrays have different lengths');
         }
-        
 
         if (
             count($data['daily']['time']) !== 7 ||

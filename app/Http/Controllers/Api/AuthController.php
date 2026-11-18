@@ -26,7 +26,7 @@ class AuthController extends Controller
             $validated['email'],
             $validated['password']
         );
-        if (!$admin) {
+        if (! $admin) {
             return response()->json([
                 'message' => 'Invalid credentials',
             ], 401);

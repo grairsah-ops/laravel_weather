@@ -26,5 +26,4 @@ class City extends Model
     {
         return $this->hasOne(CurrentWeather::class);
     }
-
 }

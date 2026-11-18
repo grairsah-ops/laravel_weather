@@ -22,6 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('weather', function (Blueprint $table) {
-            $table->string('condition')->nullable();        });
+            $table->string('condition')->nullable();
+        });
     }
 };

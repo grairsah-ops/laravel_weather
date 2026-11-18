@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\City;
 use App\Models\Weather;
-
+use Illuminate\Http\Request;
 
 class WeatherController extends Controller
 {
@@ -17,16 +16,16 @@ class WeatherController extends Controller
 
         $city = City::where('name', $cityName)->first();
 
-        if (!$city) {
+        if (! $city) {
             return response()->json([
                 'message' => 'city not found',
             ], 404);
         }
-        
-        $weather = Weather::where('city_id', $city->id)
-             ->where('date', $date)->first();
 
-        if (!$weather) {
+        $weather = Weather::where('city_id', $city->id)
+            ->where('date', $date)->first();
+
+        if (! $weather) {
             return response()->json([
                 'message' => 'date not found',
             ], 404);
@@ -47,6 +46,3 @@ class WeatherController extends Controller
 
     }
 }
-
-
-

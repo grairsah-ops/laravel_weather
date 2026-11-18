@@ -31,7 +31,7 @@ class Weather extends Model
         return Weather::updateOrCreate(
             [
                 'city_id' => $cityId,
-                'date' => $data['date']
+                'date' => $data['date'],
             ],
             [
                 'temperature_max' => $data['temperature_max'],

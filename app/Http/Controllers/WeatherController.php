@@ -3,8 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\City;
-use App\Models\Weather;
-use Illuminate\Http\Request;
+use App\Models\CurrentWeather;
 
 class WeatherController extends Controller
 {
@@ -25,11 +24,7 @@ class WeatherController extends Controller
     {
         $id = request()->route('id');
 
-        $city = City::find($id);
-
-        if (!$city) {
-            abort(404);
-        }
+        $city = City::findOrFail($id);
 
         $weather = $city->weather;
 
@@ -55,7 +50,7 @@ class WeatherController extends Controller
             })
             ->first();
 
-        if (!$cityWithWeather) {
+        if (! $cityWithWeather) {
             abort(404);
         }
 
@@ -63,5 +58,22 @@ class WeatherController extends Controller
             'city' => $cityWithWeather,
             'weather' => $cityWithWeather->weather,
         ]);
+    }
+
+    public function showGovResult()
+    {
+        $id = request()->route('id');
+        $city = City::findOrFail($id);
+        $data = CurrentWeather::where('city_id', $city['id'])->first();
+
+        if ($data === null) {
+            abort(404);
+        }
+
+        return view('weatherGovParserView', [
+            'city' => $city,
+            'data' => $data,
+        ]);
+
     }
 }

@@ -10,16 +10,15 @@ class AdminAuthService
     /**
      * Create a new class instance.
      */
-
     public function checkForApi(string $email, string $password): ?Admin
     {
         $admin = Admin::where('email', $email)->first();
 
-        if (!$admin) {
+        if (! $admin) {
             return null;
         }
 
-        if (!Hash::check($password, $admin->hash_pass)) {
+        if (! Hash::check($password, $admin->hash_pass)) {
             return null;
         }
 

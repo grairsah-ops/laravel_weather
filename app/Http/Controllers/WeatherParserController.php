@@ -3,20 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\City;
+use App\Models\CurrentWeather;
 use App\Models\Weather;
-use App\Services\WeatherGovParser;
+use App\Services\WeatherDataService;
 use App\Services\WeatherParser;
 
 class WeatherParserController extends Controller
 {
     private WeatherParser $weatherParser;
 
-    private WeatherGovParser $weatherGovParser;
+    private WeatherDataService $weatherDataService;
 
-    public function __construct(WeatherGovParser $weatherGovParser, WeatherParser $weatherParser)
+    public function __construct(WeatherParser $weatherParser, WeatherDataService $weatherDataService)
     {
         $this->weatherParser = $weatherParser;
-        $this->weatherGovParser = $weatherGovParser;
+        $this->weatherDataService = $weatherDataService;
     }
 
     public function run()
@@ -56,8 +57,22 @@ class WeatherParserController extends Controller
         $weatherGovUrl = $city->weather_gov_url;
         $precipitationUrl = $city->precipitation_url;
 
-        $data = $this->weatherGovParser->getParseData($weatherGovUrl, $precipitationUrl);
+        $weatherData = $this->weatherDataService->reformData($weatherGovUrl, $precipitationUrl);
 
-        return $data;
+        CurrentWeather::updateOrCreate(
+            ['city_id' => $cityId],
+            [
+                'temperature' => $weatherData['temperature'],
+                'temperature_unit' => $weatherData['temperature_unit'],
+                'humidity' => $weatherData['humidity'],
+                'wind_speed' => $weatherData['wind_speed'],
+                'wind_gust' => $weatherData['wind_gust'],
+                'precipitation' => $weatherData['precipitation'],
+                'condition' => $weatherData['condition'],
+            ]
+
+        );
+
+        return redirect()->route('weather.gov.result', ['id' => $cityId]);
     }
 }

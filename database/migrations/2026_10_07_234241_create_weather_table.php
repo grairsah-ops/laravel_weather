@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('wind_speed', 5, 2);
             $table->decimal('precipitation', 5, 2);
             $table->timestamps();
-            
+
         });
     }
 
