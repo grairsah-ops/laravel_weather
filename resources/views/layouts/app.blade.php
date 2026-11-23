@@ -11,6 +11,10 @@
     
 <link rel="stylesheet" href="{{ asset('css/common.css') }}">
 
+@if (request()->routeIs('weather.gov.result'))
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+@endif
+
 @if (request()->route('date'))
     <link rel="stylesheet" href="{{ asset('css/page/page.css') }}">
 @elseif (request()->route('id'))

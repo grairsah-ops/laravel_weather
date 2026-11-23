@@ -3,17 +3,17 @@
 @section('title', $city->name)
 
 @php
-    $weatherClass = '';
+    $weatherClass = 'unknown';
     $item = $weather->firstWhere('date', date('Y-m-d'));
 
     if ($item) {
         $code = (int) $item->weather_code;
-        
+
         if ($code === 0) {
             $weatherClass = 'sunny';
         } elseif (in_array($code, [1, 2, 3])) {
             $weatherClass = 'cloudy';
-        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82])) {
+        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82])) {
             $weatherClass = 'rainy';
         } elseif (in_array($code, [45, 48])) {
             $weatherClass = 'foggy';
@@ -30,10 +30,13 @@
 @section('bodyClass', $cityClass . ' ' . $weatherClass)
 
 @section('content')
+    @if ($item && $weatherClass === 'unknown')
+        <p>❓ Unknown weather condition</p>
+    @endif
 
     <div class="page-header">
         <h1>{{ $city->name }}</h1>
-         <p id="top"></p>
+        <p id="top"></p>
         <a href="{{ url('/admin') }}" class="admin-link">Admin</a>
     </div>
     <main>
@@ -47,7 +50,21 @@
                     <p>Humidity: {{ round($item->humidity) }}%</p>
                     <p>Wind speed: {{ round($item->wind_speed, 2) }} m/s</p>
                     <p>Precipitation: {{ $item->precipitation }} mm</p>
-                    <p>{{ ucfirst($weatherClass) }}</p>
+                    <p>
+                        @if ($weatherClass === 'sunny')
+                            ☀️ Sunny
+                        @elseif ($weatherClass === 'cloudy')
+                            ☁️ Cloudy
+                        @elseif ($weatherClass === 'rainy')
+                            🌧️ Rainy
+                        @elseif ($weatherClass === 'foggy')
+                            🌫️ Foggy
+                        @elseif ($weatherClass === 'snowy')
+                            ❄️ Snowy
+                        @elseif ($weatherClass === 'stormy')
+                            ⛈️ Stormy
+                        @endif
+                    </p>
                 </section>
             @endif
         @endforeach

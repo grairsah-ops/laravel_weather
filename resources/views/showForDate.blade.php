@@ -4,7 +4,7 @@
 
 @php
     $item = $weather->first();
-    $weatherClass = '';
+    $weatherClass = 'unknown';
 
     if ($item) {
         $code = (int) $item->weather_code;
@@ -13,7 +13,7 @@
             $weatherClass = 'sunny';
         } elseif (in_array($code, [1, 2, 3])) {
             $weatherClass = 'cloudy';
-        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82])) {
+        } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82])) {
             $weatherClass = 'rainy';
         } elseif (in_array($code, [45, 48])) {
             $weatherClass = 'foggy';
@@ -26,13 +26,17 @@
 @endphp
 
 @php
-   $cityClass = strtolower(str_replace(' ', '-', $city->name));
+    $cityClass = strtolower(str_replace(' ', '-', $city->name));
 @endphp
 
 @section('bodyClass', $cityClass . ' ' . $weatherClass)
 
 @section('content')
     <h1>Weather: {{ $city->name }}</h1>
+
+    @if ($item && $weatherClass === 'unknown')
+        <p>❓ Unknown weather condition</p>
+    @endif
 
     @if ($item)
         <section>
@@ -45,17 +49,17 @@
             <p>Precipitation: {{ $item->precipitation }} mm</p>
 
             @if ($weatherClass === 'sunny')
-                <p>Sunny</p>
+                <p>☀️ Sunny</p>
             @elseif ($weatherClass === 'cloudy')
-                <p>Cloudy</p>
+                <p>☁️ Cloudy</p>
             @elseif ($weatherClass === 'rainy')
-                <p>Rainy</p>
+                <p>🌧️ Rainy</p>
             @elseif ($weatherClass === 'foggy')
-                <p>Foggy</p>
-             @elseif ($weatherClass === 'snowy')
-                <p>Snowy</p>
+                <p>🌫️ Foggy</p>
+            @elseif ($weatherClass === 'snowy')
+                <p>❄️ Snowy</p>
             @elseif ($weatherClass === 'stormy')
-                <p>Stormy</p>
+                <p>⛈️ Stormy</p>
             @endif
         </section>
     @endif

@@ -271,6 +271,10 @@ a.back-to-top:hover {
     background-color: #194d79;
 }
 
+body.parser-result-page a.back-to-top:hover {
+    background-color: #194d79;
+}
+
 .add-city-link {
     box-sizing: border-box;
     display: inline-block;
@@ -339,4 +343,57 @@ a.back-to-top:hover {
 
 .logout-button:hover {
     background-color: rgb(238, 231, 231);
+}
+
+.buttons {
+display: flex;
+}
+
+.admin-header {
+    position: fixed;
+    top: 40px;
+    right: 30px;
+}
+
+.new-admin-buttons {
+    position: fixed;
+    top: 40px;
+    left: 650px;
+    z-index: 1000;
+}
+
+.new-admin-buttons .admin-nav {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: auto auto;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+}
+
+.new-admin-buttons .admin-nav form {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+}
+
+.new-admin-buttons .admin-nav a:first-of-type {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.new-admin-buttons .admin-nav a:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.new-admin-buttons a {
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 1;
+}
+
+.weather-date {
+    color: #320ea8;
+    font-weight: bold;
 }

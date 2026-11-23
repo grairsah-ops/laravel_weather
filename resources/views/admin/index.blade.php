@@ -5,7 +5,7 @@
 @section('content')
 
     <h1>Admin</h1>
-    
+
 
     <a href="{{ url('/admin/add_city') }}" class="add-city-link">
         Add City
@@ -24,17 +24,19 @@
                 Run Parser — {{ $city->name }}
             </button>
         </form>
-        <form action="{{ url('/admin/weather/gov-parser') }}" method="POST">
-    @csrf
+        @if ($city->name === 'New York')
+            <form action="{{ url('/admin/weather/gov-parser') }}" method="POST">
+                @csrf
 
-    <input type="hidden" name="city_id" value="2">
+                <input type="hidden" name="city_id" value="{{ $city->id }}">
 
-    <button type="submit">
-        Run Weather.gov Parser — New York
-    </button>
-</form>
+                <button type="submit">
+                    Run Weather.gov Parser — New York
+                </button>
+            </form>
+        @endif
         @foreach ($city->weather as $item)
-            <p>Date: {{ $item->date }}</p>
+            <p class="weather-date">Date: {{ $item->date }}</p>
             <a href="{{ url('/admin/weather/' . $item->id . '/edit') }}" class="edit-link">
                 Edit Weather
             </a>
@@ -48,8 +50,26 @@
             <p>Humidity: {{ round($item->humidity) }}%</p>
             <p>Wind speed: {{ round($item->wind_speed, 2) }} m/s</p>
             <p>Precipitation: {{ $item->precipitation }} mm</p>
-            <p>Weather code: {{ $item->weather_code }}</p>
+            @php
+                $code = (int) $item->weather_code;
+                $condition = 'unknown';
+                if ($code === 0) {
+                    $condition = 'sunny';
+                } elseif (in_array($code, [1, 2, 3])) {
+                    $condition = 'cloudy';
+                } elseif (in_array($code, [45, 48])) {
+                    $condition = 'foggy';
+                } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82])) {
+                    $condition = 'rainy';
+                } elseif (in_array($code, [71, 73, 75, 77, 85, 86])) {
+                    $condition = 'snowy';
+                } elseif (in_array($code, [95, 96, 99])) {
+                    $condition = 'stormy';
+                }
+            @endphp
+
+            <p>Weather code: {{ $code }} : {{ ucfirst($condition) }}</p>
             <br>
-            @endforeach
+        @endforeach
     @endforeach
 @endsection

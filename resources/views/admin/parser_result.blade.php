@@ -13,10 +13,6 @@
     <h2>{{ $city->name }}</h2>
     <p>ID: {{ $city->id }}</p>
 
-    @php
-        $condition = '';
-    @endphp
-
     <div>
         @foreach ($data as $elem)
             <p class="weather-date">Date: {{ $elem['date'] }}</p>
@@ -27,21 +23,47 @@
             <p>Precipitation: {{ $elem['precipitation'] }} mm</p>
 
             @php
-                $code = (int) $elem['weather_code'];
 
+                $condition = 'unknown';
+
+                $code = (int) $elem['weather_code'];
                 if ($code === 0) {
                     $condition = 'sunny';
-                } elseif (in_array($code, [1, 2, 3, 45, 48])) {
+                } elseif (in_array($code, [1, 2, 3])) {
                     $condition = 'cloudy';
-                } elseif (in_array($code, [51, 53, 55, 61, 63, 65, 81, 82, 95])) {
+                } elseif (in_array($code, [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82])) {
                     $condition = 'rainy';
+                } elseif (in_array($code, [45, 48])) {
+                    $condition = 'foggy';
+                } elseif (in_array($code, [71, 73, 75, 77, 85, 86])) {
+                    $condition = 'snowy';
+                } elseif (in_array($code, [95, 96, 99])) {
+                    $condition = 'stormy';
+                } else {
+                    $condition = 'unknown';
                 }
             @endphp
 
-            <p>Weather code: {{ $code }} : {{ ucfirst($condition) }}</p>
+            <p>
+                Weather code: {{ $code }} :
+
+                @if ($condition === 'sunny')
+                    ☀️ Sunny
+                @elseif ($condition === 'cloudy')
+                    ☁️ Cloudy
+                @elseif ($condition === 'rainy')
+                    🌧️ Rainy
+                @elseif ($condition === 'foggy')
+                    🌫️ Foggy
+                @elseif ($condition === 'snowy')
+                    ❄️ Snowy
+                @elseif ($condition === 'stormy')
+                    ⛈️ Stormy
+                @endif
+            </p>
         @endforeach
     </div>
 
     <a href="#top" class="back-to-top">↑</a>
-    
+
 @endsection
