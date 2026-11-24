@@ -35,12 +35,14 @@ class WeatherParserController extends Controller
             abort(500, 'Failed to parse weather data.');
         }
 
+        $dates = array_column($data, 'date');
+        Weather::deleteOldForecast($cityId, $dates);
+
         foreach ($data as $dayData) {
             Weather::store(
                 $dayData,
                 $cityId
             );
-
         }
 
         return view('admin.parser_result', [

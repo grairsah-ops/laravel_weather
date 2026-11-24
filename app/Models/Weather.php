@@ -44,4 +44,11 @@ class Weather extends Model
             ]
         );
     }
+
+    public static function deleteOldForecast(int $cityId, array $dates): void
+    {
+        Weather::where('city_id', $cityId)
+            ->whereNotIn('date', $dates)
+            ->delete();
+    }
 }
