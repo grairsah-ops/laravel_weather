@@ -9,7 +9,9 @@
         $weatherClass = 'cloudy';
     } elseif (in_array($data->condition, ['Sunny', 'Mostly Sunny'], false)) {
         $weatherClass = 'sunny';
-    } elseif (in_array($data->condition, ['Rain', 'Light Rain', 'Heavy Rain', 'Rain Showers', 'Showers'], false)) {
+    } elseif (
+        in_array($data->condition, ['Rain', 'Light Rain', 'Heavy Rain', 'Rain Showers', 'Showers'], false) ||
+        str_contains($data->condition, 'Rain')) {
         $weatherClass = 'rainy';
     } elseif (in_array($data->condition, ['Snow', 'Light Snow'], false)) {
         $weatherClass = 'snowy';
@@ -41,7 +43,9 @@
 
     <h1>{{ $city->name }}</h1>
 
+    <div class="updated-date">
     <p>{{ $data->updated_at }}</p>
+    </div>
     <p>Temperature: {{ round($data->temperature, 1) }}°{{ $data->temperature_unit }}</p>
     <p>Humidity: {{ $data->humidity }}</p>
     <p>Wind speed: {{ $data->wind_speed }}</p>

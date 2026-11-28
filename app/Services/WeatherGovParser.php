@@ -32,8 +32,11 @@ class WeatherGovParser
             throw new \RuntimeException('Data not found');
         }
 
-        $condition = $conditionElement->textContent;
+        $conditionHtml = $weatherGovDom->saveHTML($conditionElement);
 
+        $condition = trim(strip_tags(
+            preg_replace('/<br\s*\/?>/i', ' ', $conditionHtml)
+        ));
         $temperatureElements = $weatherGovXPath->query('//p[@class="myforecast-current-lrg"]');
         $temperatureElement = $temperatureElements->item(0);
 
@@ -64,12 +67,12 @@ class WeatherGovParser
             throw new \RuntimeException('Data not found');
         }
         $windSpeed = $windSpeedElement->textContent;
+        $windSpeed = trim($windSpeed, "* \t\n\r\0\x0B");
 
-        if ($windSpeed === 'Calm') {
+        if ($windSpeed === 'Calm' || $windSpeed === 'NA') {
             $wind_speed = 0;
             $wind_gust = 0;
         } else {
-
             if (! preg_match('/[a-zA-Z]+ ([0-9]+)(?: G ([0-9]+))? mph/', $windSpeed, $windMatches)) {
                 throw new \RuntimeException('Data not found');
             }
@@ -77,7 +80,7 @@ class WeatherGovParser
             $wind_speed = (int) $windMatches[1];
             $wind_gust = isset($windMatches[2]) ? (int) $windMatches[2] : 0;
         }
-        // sjuda
+
         $precipitationHtml = file_get_contents($precipitationUrl);
 
         if ($precipitationHtml === false) {
@@ -106,6 +109,5 @@ class WeatherGovParser
             'precipitation' => $precipitation,
             'condition' => $condition,
         ];
-
     }
 }

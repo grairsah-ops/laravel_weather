@@ -397,3 +397,8 @@ display: flex;
     color: #320ea8;
     font-weight: bold;
 }
+
+.updated-date {
+    color: white;
+    text-decoration: underline;
+}

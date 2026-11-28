@@ -75,3 +75,8 @@ body.lisbon.stormy {
 body.lisbon.foggy {
     background-image: url('/images/weather/lisbon/foggy.jpg');
 }
+
+/* Unknown weather condition */
+body.unknown {
+    background-image: url('/images/weather/unknown/unknown.png');
+}

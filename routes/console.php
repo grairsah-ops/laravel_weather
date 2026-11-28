@@ -8,4 +8,4 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('weather:parse')->cron('0 0,6,12,18 * * *');
+Schedule::command('weather:parse')->cron('0 */4 * * *');

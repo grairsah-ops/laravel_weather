@@ -32,6 +32,9 @@ class ParseWeather extends Command
 
             $data = $weatherParser->getWeatherData($url);
 
+            $dates = array_column($data, 'date');
+            Weather::deleteOldForecast($id, $dates);
+
             foreach ($data as $dayData) {
 
                 Weather::store($dayData, $id);
