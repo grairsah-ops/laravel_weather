@@ -17,7 +17,7 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@entry.com'],
             [
                 'login' => 'admin',
-                'hash_pass' => Hash::make(\Illuminate\Support\Str::random(64)),
+                'hash_pass' => Hash::make(config('services.admin.password')),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]
