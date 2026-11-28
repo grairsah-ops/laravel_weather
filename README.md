@@ -14,6 +14,16 @@ The application uses the [Open-Meteo API](https://open-meteo.com/) to retrieve w
 - API authentication and token management for administrative operations.
 - Public REST API endpoint for retrieving weather data.
 
+## Admin Panel
+
+The application includes an administration panel with the following features:
+
+- Admin authentication.
+- Add and manage cities.
+- View weather information for selected cities and dates.
+- Run the weather parser to retrieve and update weather data.
+- Edit weather records.
+
 ## Weather Information
 
 The application stores the following daily weather information:
@@ -25,6 +35,22 @@ The application stores the following daily weather information:
 - Wind speed
 - Precipitation
 - Weather code
+
+## Weather Parser
+
+The application includes an Artisan command for retrieving and updating weather data.
+
+To parse weather data for all configured cities:
+
+```bash
+php artisan weather:parse
+```
+
+To parse weather data for a specific city:
+
+```bash
+php artisan weather:parse {city_id}
+```
 
 ## Technologies
 
