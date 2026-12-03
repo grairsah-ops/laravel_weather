@@ -10,15 +10,20 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $cities = City::with('weather')->get();
+        $cities = City::with(['weather' => fn ($query) => $query->orderBy('date')])->get();
+
+        $cities->each(function (City $city): void {
+            $city->setRelation('weather', $city->weather->filter(
+                fn (Weather $weather) => $weather->date >= $city->localToday()
+            )->values());
+        });
 
         return view('admin.index', [
             'cities' => $cities,
         ]);
-
     }
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $weather = Weather::find($id);
 
@@ -64,6 +69,7 @@ class AdminController extends Controller
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'weather_url' => 'required|url',
+            'timezone' => 'required|timezone',
 
         ]);
 
@@ -71,6 +77,7 @@ class AdminController extends Controller
             'name' => $validated['city_name'],
             'latitude' => $validated['latitude'],
             'longitude' => $validated['longitude'],
+            'timezone' => $validated['timezone'],
             'weather_url' => $validated['weather_url'],
         ]);
 

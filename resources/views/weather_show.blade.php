@@ -3,8 +3,9 @@
 @section('title', $city->name)
 
 @php
+    $today = $city->localToday();
     $weatherClass = 'unknown';
-    $item = $weather->firstWhere('date', date('Y-m-d'));
+    $item = $weather->firstWhere('date', $today);
 
     if ($item) {
         $code = (int) $item->weather_code;
@@ -41,7 +42,7 @@
     </div>
     <main>
         @foreach ($weather as $item)
-            @if ($item->date === date('Y-m-d'))
+            @if ($item->date === $today)
                 <section>
                     <h2>Today — {{ $item->date }}</h2>
 
@@ -72,7 +73,7 @@
         <h2>Forecast for the next few days</h2>
 
         @foreach ($weather as $item)
-            @if ($item->date > date('Y-m-d'))
+            @if ($item->date > $today)
                 <a class="forecast-link" href="{{ url('/weather/' . $city->id . '/' . $item->date) }}">
                     {{ $item->date }}
                 </a>

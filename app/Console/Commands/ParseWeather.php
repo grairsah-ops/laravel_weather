@@ -8,6 +8,8 @@ use App\Services\WeatherParser;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 #[Signature('weather:parse {city_id?}')]
 #[Description('Parse weather data for cities')]
@@ -16,7 +18,7 @@ class ParseWeather extends Command
     /**
      * Execute the console command.
      */
-    public function handle(WeatherParser $weatherParser): void
+    public function handle(WeatherParser $weatherParser): int
     {
         $cityId = $this->argument('city_id');
 
@@ -26,24 +28,24 @@ class ParseWeather extends Command
             $cities = City::all();
         }
 
+        $failed = false;
+
         foreach ($cities as $city) {
-            $id = $city->id;
-            $url = $city->weather_url;
+            try {
+                $data = $weatherParser->getWeatherData($city->weather_url, $city->timezone ?: config('app.timezone'));
 
-            $data = $weatherParser->getWeatherData($url);
+                Weather::updateForecast($data, $city->id);
 
-            $dates = array_column($data, 'date');
-            Weather::deleteOldForecast($id, $dates);
+                $this->info("Forecast updated: {$city->name}");
+            } catch (Throwable $exception) {
+                $failed = true;
+                $message = "Forecast update failed for {$city->name} (ID {$city->id}): {$exception->getMessage()}";
 
-            foreach ($data as $dayData) {
-
-                Weather::store($dayData, $id);
-
-                $this->info("City: {$city->name}");
-                dump($dayData);
-
+                Log::error($message, ['exception' => $exception]);
+                $this->error($message);
             }
         }
 
+        return $failed ? self::FAILURE : self::SUCCESS;
     }
 }

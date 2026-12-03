@@ -29,21 +29,13 @@ class WeatherParserController extends Controller
 
         $url = $city->weather_url;
 
-        $data = $this->weatherParser->getWeatherData($url);
+        $data = $this->weatherParser->getWeatherData($url, $city->timezone ?: config('app.timezone'));
 
         if (empty($data)) {
             abort(500, 'Failed to parse weather data.');
         }
 
-        $dates = array_column($data, 'date');
-        Weather::deleteOldForecast($cityId, $dates);
-
-        foreach ($data as $dayData) {
-            Weather::store(
-                $dayData,
-                $cityId
-            );
-        }
+        Weather::updateForecast($data, $cityId);
 
         return view('admin.parser_result', [
             'city' => $city,

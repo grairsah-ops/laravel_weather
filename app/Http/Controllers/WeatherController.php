@@ -26,7 +26,10 @@ class WeatherController extends Controller
 
         $city = City::findOrFail($id);
 
-        $weather = $city->weather;
+        $weather = $city->weather()
+            ->whereDate('date', '>=', $city->localToday())
+            ->orderBy('date')
+            ->get();
 
         return view('weather_show', [
             'city' => $city,
@@ -74,6 +77,5 @@ class WeatherController extends Controller
             'city' => $city,
             'data' => $data,
         ]);
-
     }
 }

@@ -28,6 +28,10 @@
     <input type="number" step="any" id="longitude" name="longitude" required>
 </div>
 <div class="city-field">
+    <label for="timezone">IANA timezone:</label>
+    <input type="text" id="timezone" name="timezone" placeholder="Europe/Lisbon" required>
+</div>
+<div class="city-field">
     <label for="weather_url">Weather API URL:</label>
     <input type="url" id="weather_url" name="weather_url" required>
 </div>
